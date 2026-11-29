@@ -1,9 +1,16 @@
 {
+  pkgs,
   config,
   ...
 }:
 let
   domain = config.networking.domain;
+  rootName = config.users.users.root.name;
+  authorizedKeys = config.environment.etc."ssh/authorized_keys.d/${rootName}".source;
+  ssh = pkgs.runCommand "ssh" { } ''
+    mkdir -p "$out"
+    ln -s ${authorizedKeys} "$out"/ssh
+  '';
 in
 {
   services = {
@@ -33,7 +40,13 @@ in
           };
         };
         ${domain} = {
-          rootDirs."/var/lib/caddy/www" = { };
+          rootDirs = {
+            "/var/lib/caddy/www" = { };
+            "ssh" = {
+              paths = [ "/ssh" ];
+              dir = "${ssh}";
+            };
+          };
           fileServers = [
             { }
             {
