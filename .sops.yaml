@@ -1,7 +1,6 @@
 keys:
   # keep-sorted start
   - &bitwarden age1f5w9szmy6ms540jxfsaddpzgdnhz0rf92yq46n0z9w6dgqlwgatsxyj7wa
-  - &host_celica age1lp4es82268ctnx96ev0j6hnjeal4hd9sqw2ju4lguktlutl70ddq2vt3q6
   - &host_iroha age19cvea5uvze7ncxm4z2l6z3jnakdj5cuxqryydl40yuvd5w3qu5jq3ll3q0
   - &host_misaka age1c60rqhp8csf3tqt4gupva3xcjnzcsyx2xa399kz7qkzpverfm3uq570hxr
   - &host_rimuru age1dp06ez6r6c8d7uxgvhmyeu7eemlxsxqa0tgu476rc07a535rydmsqhl7am
@@ -11,7 +10,6 @@ keys:
   - &host_xiatian age1vlussvlljnjwp7c9jwkw08s5ghl80k8af5tmgrsr2d8jfzjtnpdqxdmjmh
   - &user_david age1fjz5xtaslyxpltgg05g8yl09900d4cw9z40ww37levnuesafk5gqj54tk7
   - &user_grazyna age1v4aj5laf9p5ld52746t6le6lfmk6xv7ymn6ystz4sdzqz06t79tsq2jns5
-  - &user_martin age1axy75zr0l0qpka0xg48fv3afce9vrl4pc6hx4mz2xxz3uu2aeskqkxpckv
   - &user_omao age1wz43nfrqssvgwg93ljre80p4lv6qyhsnvua8vmd0274cg0l2t4fqkextc9
   # keep-sorted end
 creation_rules:
@@ -21,11 +19,6 @@ creation_rules:
     - age:
       - *bitwarden
       - *host_tsugaru
-  - path_regex: secrets/host-celica.yaml
-    key_groups:
-    - age:
-      - *bitwarden
-      - *host_celica
   - path_regex: secrets/host-iroha.yaml
     key_groups:
     - age:
@@ -66,11 +59,6 @@ creation_rules:
     - age:
       - *bitwarden
       - *user_grazyna
-  - path_regex: secrets/user-martin.yaml
-    key_groups:
-    - age:
-      - *bitwarden
-      - *user_martin
   - path_regex: secrets/user-omao.yaml
     key_groups:
     - age:
