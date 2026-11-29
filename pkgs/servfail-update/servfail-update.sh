@@ -148,7 +148,7 @@ if [[ -n "${dyndns:-}" ]]; then
 
   sshfp=$(ssh-keygen -r "$zone" || true)
   if [[ -n "${sshfp:-}" ]]; then
-    contents=""
+    unset contents
     while IFS=" " read -ra line; do
       if [[ -n "${contents:-}" ]]; then
         contents+=","
