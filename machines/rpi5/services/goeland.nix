@@ -3,16 +3,24 @@ let
   domain = config.networking.domain;
   mkSources =
     mergedName: sources:
-    (lib.mapAttrs (name: url: {
-      inherit url;
-      type = "feed";
-      filters = [
-        "unseen"
-        "includesourcetitle"
-        "includelink"
-        "embedimage"
-      ];
-    }) sources)
+    (lib.mapAttrs (
+      name:
+      {
+        url,
+        extraFilters ? [ ],
+      }:
+      {
+        inherit url;
+        type = "feed";
+        filters = [
+          "unseen"
+          "includesourcetitle"
+          "includelink"
+          "embedimage"
+        ]
+        ++ extraFilters;
+      }
+    ) sources)
     // {
       ${mergedName} = {
         type = "merge";
@@ -38,41 +46,45 @@ in
           include-footer = false;
         };
         sources = mkSources "merged" {
-          # keep-sorted start
-          asahi = "https://asahilinux.org/blog/index.xml";
-          browsery = "https://biskupova.televiziastb.sk/browsery_rss.php";
-          calyxos = "https://calyxos.org/feed.xml";
-          cccEvents = "https://events.ccc.de/feed";
-          codeberg = "https://blog.codeberg.org/feeds/all.atom.xml";
-          collabora = "https://www.collabora.com/feed";
-          fdroid = "https://f-droid.org/feed.xml";
-          fexEmu = "https://fex-emu.com/feed.xml";
-          fosdem = "https://fosdem.org/rss.xml";
-          gnome = "https://release.gnome.org/atom.xml";
-          gnomeTwig = "https://thisweek.gnome.org/index.xml";
-          haiku = "https://www.haiku-os.org/index.xml";
-          halalBeef = "https://halal-beef.github.io/steakhouse/index.xml";
-          haveibeenpwned = "https://haveibeenpwned.com/feed/breaches";
-          heiseSecurity = "https://www.heise.de/security/Alerts/feed.xml";
-          letsEncrypt = "https://letsencrypt.org/feed.xml";
-          limob = "https://linmob.net/feed.xml";
-          lineageos = "https://lineageos.org/feed.xml";
-          lineageosHudson = "https://github.com/LineageOS/hudson/commits/main/lineage-build-targets.atom";
-          maemoLeste = "https://maemo-leste.github.io/feeds/all.atom.xml";
-          nixosAnnouncements = "https://nixos.org/blog/announcements-rss.xml";
-          nixosNews = "https://nixos.org/blog/newsletters-rss.xml";
-          nixosStories = "https://nixos.org/blog/stories-rss.xml";
-          nura = "https://nura.eco/blog/feed.atom";
-          nuraEdge = "https://nura.eco/edge/feed.atom";
-          olTelevision = "https://tv.ol-worldwi.de/atom.xml";
-          phoronix = "https://www.phoronix.com/rss.php";
-          plasma = "https://blogs.kde.org/index.xml";
-          plasmaMobile = "https://plasma-mobile.org/index.xml";
-          reactos = "https://reactos.org/index.xml";
-          servfail = "https://servfail.network/devlog/atom/";
-          stalwart = "https://stalw.art/blog/rss.xml";
-          vcfb = "https://vcfb.de/rss.xml";
-          xkcd = "https://xkcd.com/atom.xml";
+          # keep-sorted start block=yes
+          asahi.url = "https://asahilinux.org/blog/index.xml";
+          browsery.url = "https://biskupova.televiziastb.sk/browsery_rss.php";
+          calyxos.url = "https://calyxos.org/feed.xml";
+          cccEvents.url = "https://events.ccc.de/feed";
+          codeberg.url = "https://blog.codeberg.org/feeds/all.atom.xml";
+          collabora.url = "https://www.collabora.com/feed";
+          fdroid.url = "https://f-droid.org/feed.xml";
+          fexEmu.url = "https://fex-emu.com/feed.xml";
+          fosdem.url = "https://fosdem.org/rss.xml";
+          gnome.url = "https://release.gnome.org/atom.xml";
+          gnomeTwig.url = "https://thisweek.gnome.org/index.xml";
+          haiku.url = "https://www.haiku-os.org/index.xml";
+          halalBeef.url = "https://halal-beef.github.io/steakhouse/index.xml";
+          haveibeenpwned.url = "https://haveibeenpwned.com/feed/breaches";
+          heiseSecurity.url = "https://www.heise.de/security/Alerts/feed.xml";
+          letsEncrypt.url = "https://letsencrypt.org/feed.xml";
+          limob.url = "https://linmob.net/feed.xml";
+          lineageos.url = "https://lineageos.org/feed.xml";
+          lineageosHudson.url = "https://github.com/LineageOS/hudson/commits/main/lineage-build-targets.atom";
+          maemoLeste.url = "https://maemo-leste.github.io/feeds/all.atom.xml";
+          nixosAnnouncements.url = "https://nixos.org/blog/announcements-rss.xml";
+          nixosNews.url = "https://nixos.org/blog/newsletters-rss.xml";
+          nixosStories.url = "https://nixos.org/blog/stories-rss.xml";
+          nixosUnstable = {
+            url = "https://github.com/NixOS/nixpkgs/commits/nixos-unstable.atom";
+            extraFilters = [ "digest" ];
+          };
+          nura.url = "https://nura.eco/blog/feed.atom";
+          nuraEdge.url = "https://nura.eco/edge/feed.atom";
+          olTelevision.url = "https://tv.ol-worldwi.de/atom.xml";
+          phoronix.url = "https://www.phoronix.com/rss.php";
+          plasma.url = "https://blogs.kde.org/index.xml";
+          plasmaMobile.url = "https://plasma-mobile.org/index.xml";
+          reactos.url = "https://reactos.org/index.xml";
+          servfail.url = "https://servfail.network/devlog/atom/";
+          stalwart.url = "https://stalw.art/blog/rss.xml";
+          vcfb.url = "https://vcfb.de/rss.xml";
+          xkcd.url = "https://xkcd.com/atom.xml";
           # keep-sorted end
         };
         pipes = {
