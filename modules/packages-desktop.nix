@@ -47,7 +47,7 @@ in
         scrcpy
         simple-scan
         vlc
-        wl-clipboard
+        wl-clipboard-rs
         yt-dlp
         # keep-sorted end
 
