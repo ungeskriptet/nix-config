@@ -126,11 +126,6 @@ let
       description = "Immich";
       sendOnly = true;
     };
-    localadmin = {
-      secret = "$argon2id$v=19$m=19456,t=3,p=1$Ty8zeFJkYkhjL0ErVWp1YXlRaTJTR2FjNVo0PQ$BisDjvy2qSIpJdC/RQ4H+L1DX1d+X0/uzPabdGU6uc0";
-      description = "Localhost-Only Administrator";
-      localAdmin = true;
-    };
     moe = {
       secret = "$argon2id$v=19$m=19456,t=3,p=1$eDYyaW00K3l1VnMrZmVXTldjeVR3Qlltdm9ZPQ$50ic9c9vZBsilnDNU5G5ddsrYOGhxy+TIN6AUIIVeKE";
       description = "David Wronek";
@@ -151,7 +146,6 @@ in
 {
   sops.secrets = {
     "stalwart/recoverypass".owner = "root";
-    "stalwart/reloadpass".owner = "root";
     "stalwart/servfail-token".owner = "root";
     "stalwart/vapid-key".owner = "root";
   };
@@ -195,11 +189,6 @@ in
       credentials = {
         servfail-token = config.sops.secrets."stalwart/servfail-token".path;
         vapid-key = config.sops.secrets."stalwart/vapid-key".path;
-      };
-      certReload = {
-        url = "https://${fqdn}:8087";
-        user = "localadmin@${domain}";
-        passwordFile = config.sops.secrets."stalwart/reloadpass".path;
       };
       recoveryMode = {
         port = 8087;
