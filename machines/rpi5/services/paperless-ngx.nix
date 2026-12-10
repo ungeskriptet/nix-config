@@ -21,7 +21,6 @@ in
       enable = true;
       port = 8095;
       address = "::1";
-      configureTika = true;
       database.createLocally = true;
       passwordFile = config.sops.secrets."paperless/pass".path;
       environmentFile = config.sops.secrets."paperless/env".path;
