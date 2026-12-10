@@ -102,7 +102,6 @@ in
             Restart = "on-failure";
             RestartSec = "10m";
             DynamicUser = true;
-            RemainAfterExit = true;
             # Hardening
             LockPersonality = true;
             NoNewPrivileges = true;

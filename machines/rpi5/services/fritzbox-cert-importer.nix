@@ -21,7 +21,6 @@ lib.mkMerge (
         security.acme.certs."${box}.${domain}" = {
           keyType = "RSA2048";
           postRun = ''
-            systemctl --no-block try-reload-or-restart ${serviceName}
             systemctl --no-block start ${serviceName}
           '';
         };
