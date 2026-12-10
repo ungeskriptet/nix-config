@@ -78,6 +78,7 @@ in
           nuraEdge.url = "https://nura.eco/edge/feed.atom";
           olTelevision.url = "https://tv.ol-worldwi.de/atom.xml";
           phoronix.url = "https://www.phoronix.com/rss.php";
+          phosh.url = "https://phosh.mobi/posts/index.xml";
           plasma.url = "https://blogs.kde.org/index.xml";
           plasmaMobile.url = "https://plasma-mobile.org/index.xml";
           reactos.url = "https://reactos.org/index.xml";
