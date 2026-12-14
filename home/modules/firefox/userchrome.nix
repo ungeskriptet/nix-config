@@ -1,9 +1,7 @@
 { config, ... }:
 let
   cfg = config.nix-config.firefox;
-in
-{
-  programs.firefox.profiles.${cfg.defaultProfile}.userChrome = ''
+  removeRoundness = ''
     /* Remove Nova roundness 🐈 */
     * {
       --tab-border-radius: var(--border-radius-xsmall) !important;
@@ -27,13 +25,20 @@ in
     .findbar-find-next {
       border-radius: var(--border-radius-xsmall) !important;
     }
-
-    /*
-     * Hide "This connection is not secure" message
-     */
-    #PopupAutoComplete > richlistbox > richlistitem[originaltype="insecureWarning"],
-    #PopupAutoComplete[resultstyles="insecureWarning"] {
-      visibility: collapse;
-    }
   '';
+in
+{
+  programs.firefox.profiles.${cfg.defaultProfile} = {
+    userChrome = ''
+      /*
+       * Hide "This connection is not secure" message
+       */
+      #PopupAutoComplete > richlistbox > richlistitem[originaltype="insecureWarning"],
+      #PopupAutoComplete[resultstyles="insecureWarning"] {
+        visibility: collapse;
+      }
+    ''
+    + removeRoundness;
+    userContent = removeRoundness;
+  };
 }
