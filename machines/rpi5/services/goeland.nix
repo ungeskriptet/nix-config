@@ -81,6 +81,7 @@ in
           phosh.url = "https://phosh.mobi/posts/index.xml";
           plasma.url = "https://blogs.kde.org/index.xml";
           plasmaMobile.url = "https://plasma-mobile.org/index.xml";
+          projectOutfox.url = "https://projectoutfox.com/feed";
           reactos.url = "https://reactos.org/index.xml";
           servfail.url = "https://servfail.network/devlog/atom/";
           stalwart.url = "https://stalw.art/blog/rss.xml";
