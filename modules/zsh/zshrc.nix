@@ -53,11 +53,6 @@ in
         eval $(ssh-agent -s) > /dev/null
       fi
 
-      kill-ssh-add () { killall ssh-add &> /dev/null }
-      trap kill-ssh-add INT
-      ssh-add -l &> /dev/null || ssh-add > /dev/null
-      trap - INT
-
       export NIXPKGS_ALLOW_UNFREE=1
       export NIX_SSHOPTS="${
         lib.concatStringsSep " " [
