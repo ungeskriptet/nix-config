@@ -472,6 +472,7 @@ in
                 contents =
                   (mkFolderScript [
                     "deutschebahn"
+                    "fritz"
                     "github"
                     "kleinanzeigen"
                     "samsungoss"
