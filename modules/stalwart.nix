@@ -326,6 +326,8 @@ in
             LoadCredential = [ "recovery-password:${cfg.recoveryMode.passwordFile}" ];
             StateDirectory = stalwartIdentifier;
             StateDirectoryMode = "0750";
+            Restart = "on-failure";
+            RestartSec = 5;
             ExecStart = [
               (pkgs.writeShellScript "stalwart-apply-plan-start" ''
                 if ${needsRecoveryMode}; then
