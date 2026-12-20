@@ -86,6 +86,7 @@ in
           reactos.url = "https://reactos.org/index.xml";
           servfail.url = "https://servfail.network/devlog/atom/";
           stalwart.url = "https://stalw.art/blog/rss.xml";
+          unterschleissheim.url = "https://www.unterschleissheim.de/pressemitteilungen/rss.xml";
           vcfb.url = "https://vcfb.de/rss.xml";
           xkcd.url = "https://xkcd.com/atom.xml";
           # keep-sorted end
