@@ -13,6 +13,7 @@ in
         sudo-shim.enable = true;
       };
       polkit = {
+        enablePkexecWrapper = true;
         extraConfig = lib.mkIf (!wheelNeedsPassword) ''
           polkit.addRule(function(action, subject) {
             if (subject.isInGroup("wheel")) {
