@@ -36,6 +36,7 @@
       enable = true;
       profile = "personal";
     };
+    ssh.totp.enable = true;
     networking = {
       enable = true;
       interface = "end0";
