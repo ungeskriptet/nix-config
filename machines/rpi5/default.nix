@@ -14,7 +14,7 @@
 
   security.sudo.wheelNeedsPassword = false;
 
-  users.hashedPassword = "$y$j9T$j8duISvdoesAnqbKGzrDa.$pEPB4Dd3boH7.s7PRaLXPuse2K5OyrO2RHUe4vn2Qs.";
+  users.hashedPassword = "$y$j9T$LdFPtl2MArMnwhukr/m2J.$Yl/LpZu9YJVqa2ZYsyu1YKI/RNqfxEKp7J6sYRSlPYA";
 
   boot = {
     binfmt.emulatedSystems = [ "x86_64-linux" ];
