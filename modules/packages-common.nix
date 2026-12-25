@@ -82,6 +82,7 @@ in
       python3
       ripgrep
       rsync
+      tree
       unrar
       unzip
       usbutils
