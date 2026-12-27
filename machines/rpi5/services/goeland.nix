@@ -80,6 +80,7 @@ in
           ownYourPhone.url = "https://www.ownyourphone.org/en/rss.xml";
           phoronix.url = "https://www.phoronix.com/rss.php";
           phosh.url = "https://phosh.mobi/posts/index.xml";
+          phoshEv.url = "https://ev.phosh.mobi/index.xml";
           plasma.url = "https://blogs.kde.org/index.xml";
           plasmaMobile.url = "https://plasma-mobile.org/index.xml";
           projectOutfox.url = "https://projectoutfox.com/feed";
