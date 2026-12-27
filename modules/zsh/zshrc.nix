@@ -158,6 +158,13 @@ in
           gitinfo="%F{yellow} ($gitinfo %B●%b)%f"
         }
       ''}
+      random-hash () {
+        hash=$(head -c32 /dev/urandom | sha256sum)
+        hash="''${hash:0:64}"
+        hash=$(nix-hash --type sha256 --to-sri "$hash")
+        echo -n "$hash" | wl-copy || true
+        echo "$hash"
+      }
       search () {
         [ -z "$2" ] && find . -iname "*$1*" | cut -c3- || find $2 -iname "*$1*"
       }
