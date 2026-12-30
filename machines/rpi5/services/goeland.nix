@@ -55,6 +55,7 @@ in
           collabora.url = "https://www.collabora.com/feed";
           fdroid.url = "https://f-droid.org/feed.xml";
           fexEmu.url = "https://fex-emu.com/feed.xml";
+          flathubNewApps.url = "https://flathub.org/api/v2/feed/new";
           fosdem.url = "https://fosdem.org/rss.xml";
           gnome.url = "https://release.gnome.org/atom.xml";
           gnomeTwig.url = "https://thisweek.gnome.org/index.xml";
