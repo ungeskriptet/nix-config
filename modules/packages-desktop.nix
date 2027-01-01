@@ -74,7 +74,6 @@ in
         # keep-sorted end
 
         selfPkgs.magisk-install
-        selfPkgs.odin4
         selfPkgs.sigscan
       ];
   };

@@ -141,32 +141,26 @@
         let
           pkgs = nixpkgs.legacyPackages;
         in
-        nixpkgs.lib.recursiveUpdate
-          (forAllSystems (system: {
-            # keep-sorted start block=yes
-            bitwarden-show-hide = pkgs.${system}.callPackage ./pkgs/bitwarden-show-hide { };
-            firefox-focus-windows = pkgs.${system}.callPackage ./pkgs/firefox-focus-windows { };
-            firefox-patched = lib.autoArgs ./pkgs/firefox-patched pkgs.${system};
-            fritzbox-cert-importer = pkgs.${system}.callPackage ./pkgs/fritzbox-cert-importer { };
-            fritzbox-dyndns-interceptor = pkgs.${system}.callPackage ./pkgs/fritzbox-dyndns-interceptor { };
-            get-execstart = pkgs.${system}.callPackage ./pkgs/get-execstart { };
-            kate = pkgs.${system}.callPackage ./pkgs/kate { };
-            magisk-install = pkgs.${system}.callPackage ./pkgs/magisk-install { };
-            nix-on-droid-setup = pkgs.${system}.callPackage ./pkgs/nix-on-droid-setup { };
-            openssh-nix-on-droid = pkgs.${system}.callPackage ./pkgs/openssh-nix-on-droid { };
-            rg-uuid = pkgs.${system}.callPackage ./pkgs/rg-uuid { };
-            servfail-update = pkgs.${system}.callPackage ./pkgs/servfail-update { };
-            sigscan = pkgs.${system}.callPackage ./pkgs/sigscan { };
-            sops-edit = pkgs.${system}.callPackage ./pkgs/sops-edit { };
-            telegram-show-hide = pkgs.${system}.callPackage ./pkgs/telegram-show-hide { };
-            ttf-ms-win11 = pkgs.${system}.callPackage ./pkgs/ttf-ms-win11 { };
-            # keep-sorted end
-          }))
-          {
-            x86_64-linux = {
-              odin4 = pkgs.x86_64-linux.callPackage ./pkgs/odin4 { };
-            };
-          };
+        forAllSystems (system: {
+          # keep-sorted start block=yes
+          bitwarden-show-hide = pkgs.${system}.callPackage ./pkgs/bitwarden-show-hide { };
+          firefox-focus-windows = pkgs.${system}.callPackage ./pkgs/firefox-focus-windows { };
+          firefox-patched = lib.autoArgs ./pkgs/firefox-patched pkgs.${system};
+          fritzbox-cert-importer = pkgs.${system}.callPackage ./pkgs/fritzbox-cert-importer { };
+          fritzbox-dyndns-interceptor = pkgs.${system}.callPackage ./pkgs/fritzbox-dyndns-interceptor { };
+          get-execstart = pkgs.${system}.callPackage ./pkgs/get-execstart { };
+          kate = pkgs.${system}.callPackage ./pkgs/kate { };
+          magisk-install = pkgs.${system}.callPackage ./pkgs/magisk-install { };
+          nix-on-droid-setup = pkgs.${system}.callPackage ./pkgs/nix-on-droid-setup { };
+          openssh-nix-on-droid = pkgs.${system}.callPackage ./pkgs/openssh-nix-on-droid { };
+          rg-uuid = pkgs.${system}.callPackage ./pkgs/rg-uuid { };
+          servfail-update = pkgs.${system}.callPackage ./pkgs/servfail-update { };
+          sigscan = pkgs.${system}.callPackage ./pkgs/sigscan { };
+          sops-edit = pkgs.${system}.callPackage ./pkgs/sops-edit { };
+          telegram-show-hide = pkgs.${system}.callPackage ./pkgs/telegram-show-hide { };
+          ttf-ms-win11 = pkgs.${system}.callPackage ./pkgs/ttf-ms-win11 { };
+          # keep-sorted end
+        });
       formatter = forAllSystems (system: treefmtEval.${system}.config.build.wrapper);
       checks = forAllSystems (system: {
         formatting = treefmtEval.${system}.config.build.check inputs.self;
