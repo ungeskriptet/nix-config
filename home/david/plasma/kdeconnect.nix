@@ -27,7 +27,7 @@ in
 {
   config = lib.mkIf cfg.plasma.enable {
     services.kdeconnect = {
-      devices = lib.genAttrs [ "david-crownlte" "david-e3q" ] (_: {
+      namedDevices = lib.genAttrs [ "david-crownlte" "david-e3q" ] (_: {
         commands = defaultCommands;
       });
     };

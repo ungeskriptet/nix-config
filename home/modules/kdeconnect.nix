@@ -26,14 +26,14 @@ let
             ln -sf ${mkCommandConfig device.commands} \
               "$basedir"/kdeconnect_runcommand/config
           fi
-        '') cfg.devices
+        '') cfg.namedDevices
       )}
     done
   '';
 in
 {
   options.services.kdeconnect = {
-    devices = lib.mkOption {
+    namedDevices = lib.mkOption {
       type = lib.types.attrsOf (
         lib.types.submodule (
           { name, ... }:
@@ -67,7 +67,7 @@ in
       default = { };
     };
   };
-  config = lib.mkIf (cfg.devices != { }) {
+  config = lib.mkIf (cfg.namedDevices != { }) {
     systemd.user = {
       services = {
         kdeconnect-setup = {
