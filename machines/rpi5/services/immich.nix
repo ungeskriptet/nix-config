@@ -10,9 +10,22 @@ in
 {
   sops = {
     secrets."immich/smtppass" = { };
-    templates."immich.json" = {
-      owner = config.users.users.immich.name;
-      content = builtins.toJSON {
+  };
+
+  services = {
+    caddy.hosts.${fqdn} = {
+      reverseProxies."http://${fqdn}:${port}" = { };
+    };
+
+    immich = {
+      enable = true;
+      port = 8093;
+      host = "::1";
+      machine-learning.environment = {
+        "MPLCONFIGDIR" = "${config.services.immich.mediaLocation}/matplotlib";
+        "HF_HOME" = "${config.services.immich.mediaLocation}/huggingface";
+      };
+      settings = {
         newVersionCheck.enabled = false;
         server.externalDomain = "https://${fqdn}";
         notifications = {
@@ -26,29 +39,12 @@ in
               port = 465;
               secure = true;
               username = "immich@${domain}";
-              password = config.sops.placeholder."immich/smtppass";
+              password = {
+                _secret = config.sops.secrets."immich/smtppass".path;
+              };
             };
           };
         };
-      };
-    };
-  };
-
-  services = {
-    caddy.hosts.${fqdn} = {
-      reverseProxies."http://${fqdn}:${port}" = { };
-    };
-
-    immich = {
-      enable = true;
-      port = 8093;
-      host = "::1";
-      environment = {
-        "IMMICH_CONFIG_FILE" = config.sops.templates."immich.json".path;
-      };
-      machine-learning.environment = {
-        "MPLCONFIGDIR" = "${config.services.immich.mediaLocation}/matplotlib";
-        "HF_HOME" = "${config.services.immich.mediaLocation}/huggingface";
       };
     };
   };
